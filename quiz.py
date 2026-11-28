@@ -1,19 +1,23 @@
-name = input("enter your name  ")
 
-print(f"Welcome to the pub quiz, {name}! Have fun!")
+name = input("Enter your name: ")
+
+print(f"Welcome to the Pub Quiz, {name}! Have fun!")
 
 questions = [
-    #Question 1 
+    # Question 1
     {"question1": "Which of the following is NOT a primary colour?"},
-    {"A": "Red", "B": "white", "C": "Blue"}
+    {"A": "Red", "B": "White", "C": "Blue"}
 ]
 
 print(questions[0]["question1"])
 
-answer1 = input("Your answer: ") 
+for key, value in questions[1].items():
+    print(f"{key}: {value}")
 
-if answer1.lower() == questions[1]["B"].lower():
+answer1 = input("Your answer: ")
+
+if answer1.strip().upper() == "B":
     print("Correct!")
 
 else:
-    print(f"Incorrect! The correct answer was {questions[1]["B"]}")
+    print(f"Incorrect! The correct answer was B: {questions[1]['B']}")
